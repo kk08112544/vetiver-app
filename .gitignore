@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.quasar/
+*.log
+backend/.env
+frontend/.env
+backend/dev.db
+backend/prisma/dev.db

@@ -1,0 +1,133 @@
+// ===== โทเคนของดีไซน์ : โลกของหญ้าแฝก =====
+:root {
+  --paper:       #f4efe1;   // กระดาษอุ่น (พื้นหลัง)
+  --paper-deep:  #e9e1cb;
+  --leaf:        #5c9645;   // เขียวหญ้าแฝก
+  --leaf-deep:   #2f5d34;   // เขียวเข้ม
+  --soil:        #9a6a3a;   // ดิน
+  --soil-deep:   #5f3d20;
+  --straw:       #c9a467;   // ฟาง/ดินแห้ง
+  --water:       #3f8fb0;   // น้ำ
+  --ink:         #2c2a22;   // หมึกอุ่น
+  --ink-soft:    #6a6452;
+  --line:        #d8cdb0;   // เส้นขอบกระดาษ
+}
+
+// ===== ตัวอักษร =====
+// Sriracha = ลายมือมาร์กเกอร์ (ใช้กับชื่อแอป)
+// Mali = หัวข้อ (ลายมือกลมอ่านง่าย) / Sarabun = เนื้อหา
+body {
+  font-family: 'Sarabun', 'Noto Sans Thai', sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(92,150,69,.10), transparent 40%),
+    radial-gradient(circle at 88% 0%, rgba(63,143,176,.10), transparent 38%),
+    var(--paper);
+}
+
+.font-brand   { font-family: 'Sriracha', cursive; }
+.font-display { font-family: 'Mali', 'Sarabun', sans-serif; }
+
+// ===== กรอบโทรศัพท์ (signature ของโปสเตอร์) =====
+.phone {
+  position: relative;
+  width: min(420px, 92vw);
+  margin: 0 auto;
+  background: #ffffff;
+  border: 7px solid var(--ink);
+  border-radius: 38px;
+  box-shadow: 0 18px 40px rgba(44, 42, 34, .22);
+  overflow: hidden;
+}
+.phone__notch {
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 130px; height: 22px;
+  background: var(--ink);
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+  z-index: 5;
+}
+.phone__screen { min-height: 560px; }
+
+// ===== การ์ดเมนูบนหน้าหลัก =====
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 10px;
+  border-radius: 20px;
+  border: 2.5px solid var(--leaf);
+  background: #fbfdf6;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  text-align: center;
+  height: 100%;
+}
+.tile:hover {
+  transform: translateY(-4px) rotate(-.6deg);
+  box-shadow: 0 10px 18px rgba(92,150,69,.25);
+  background: #f2f8ec;
+}
+.tile:focus-visible {
+  outline: 3px solid var(--water);
+  outline-offset: 3px;
+}
+.tile__icon {
+  width: 56px; height: 56px;
+  display: grid; place-items: center;
+  border-radius: 16px;
+  font-size: 30px;
+  color: #fff;
+}
+.tile__label {
+  font-family: 'Mali', sans-serif;
+  font-weight: 600;
+  line-height: 1.2;
+  font-size: 15px;
+}
+
+// ===== แถบหญ้าด้านล่าง (เลียนแบบขอบโปสเตอร์) =====
+.grass-row {
+  display: flex; align-items: flex-end;
+  gap: 3px; height: 26px; overflow: hidden;
+}
+.grass-row span {
+  flex: 1;
+  background: linear-gradient(to top, var(--leaf-deep), var(--leaf));
+  border-radius: 50% 50% 0 0 / 18px 18px 0 0;
+  transform-origin: bottom center;
+  animation: sway 3.2s ease-in-out infinite;
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg) scaleY(.95); }
+  50%      { transform: rotate(3deg)  scaleY(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grass-row span { animation: none; }
+}
+
+// ===== หัวข้อย่อย =====
+.section-card {
+  border: 2px dashed var(--line);
+  border-radius: 18px;
+  padding: 16px 18px;
+  background: #fffdf7;
+}
+.section-card__heading {
+  font-family: 'Mali', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+.section-card ul { margin: 0; padding-left: 20px; }
+.section-card li { margin: 4px 0; }
+
+.home-legend {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'Mali', sans-serif;
+  color: var(--soil-deep);
+}
